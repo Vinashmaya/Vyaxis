@@ -17,6 +17,10 @@ target 'Axel' do
     installer.pods_project.targets.each do |target|
       target.build_configurations.each do |config|
         config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+        # Suppress warnings in third-party pods
+        config.build_settings['GCC_WARN_INHIBIT_ALL_WARNINGS'] = 'YES'
+        # Fix for some gRPC/Firebase C++ issues
+        config.build_settings['CLANG_CXX_LIBRARY'] = 'libc++'
       end
     end
   end
