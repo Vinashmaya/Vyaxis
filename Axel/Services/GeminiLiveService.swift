@@ -24,7 +24,7 @@ class GeminiLiveService: NSObject {
     
     private var webSocketTask: URLSessionWebSocketTask?
     private let apiKey = "AIzaSyCEhRow26CsSDWP0zzPGORpsDQVcKksFMU" // Production Key from GoogleService-Info.plist
-    private let modelName = "gemini-1.5-flash-latest"
+    private let modelName = "gemini-2.5-flash-native-audio-preview-12-2025"
     private let host = "generativelanguage.googleapis.com"
     
     private var isConnected = false
@@ -58,6 +58,7 @@ class GeminiLiveService: NSObject {
         webSocketTask?.resume()
         
         isConnected = true
+        print("WebSocket Connected via URLSession")
         delegate?.onConnected()
         
         // Start listening
@@ -156,7 +157,7 @@ class GeminiLiveService: NSObject {
             guard let self = self else { return }
             
             switch result {
-            case .failure(let error):
+                print("WebSocket Connection Failed: \(error.localizedDescription)")
                 self.delegate?.onError(error: error)
                 self.disconnect()
             case .success(let message):
