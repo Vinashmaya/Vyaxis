@@ -24,7 +24,7 @@ class GeminiLiveService: NSObject {
     
     private var webSocketTask: URLSessionWebSocketTask?
     private let apiKey = "AIzaSyCEhRow26CsSDWP0zzPGORpsDQVcKksFMU" // Production Key from GoogleService-Info.plist
-    private let modelName = "gemini-2.0-flash-exp"
+    private let modelName = "gemini-1.5-flash-latest"
     private let host = "generativelanguage.googleapis.com"
     
     private var isConnected = false
